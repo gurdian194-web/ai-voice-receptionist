@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talk to Avery · Ridge & Pine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;450;560;650&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen">
+  <main class="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-4 py-6">
+    <header class="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8a6a52]">Ridge & Pine Remodeling</p>
+        <h1 class="font-display text-4xl">Talk to the receptionist</h1>
+        <p class="mt-2 text-sm text-[#6d6256]">Avery answers, qualifies the job, and books a site visit. Use the mic, or type if you prefer.</p>
+      </div>
+      <a href="/" class="text-sm text-[#c45c26]">Owner dashboard</a>
+    </header>
+
+    <p id="status" class="mb-3 text-sm text-[#6d6256]">Start a call to reach Avery.</p>
+    <section id="thread" class="mb-4 flex-1 space-y-3 rounded-2xl border border-[#e4d8c6] bg-[#fffdf9] p-4"></section>
+
+    <div class="rounded-2xl border border-[#e4d8c6] bg-[#fffdf9] p-4">
+      <div class="flex flex-wrap gap-2">
+        <button id="start-call" class="rounded-xl bg-[#24382e] px-4 py-2 text-white">Start call</button>
+        <button id="mic" class="rounded-xl bg-[#c45c26] px-4 py-2 text-white" disabled>Hold to talk</button>
+        <button id="sample-audio" class="rounded-xl border border-[#e4d8c6] px-4 py-2" disabled>Send sample caller audio</button>
+        <button id="end-call" class="rounded-xl border border-[#e4d8c6] px-4 py-2" disabled>End call</button>
+      </div>
+      <form id="chat-form" class="mt-3 flex gap-2">
+        <input id="chat-input" class="min-w-0 flex-1 rounded-xl border border-[#e4d8c6] px-3 py-2" placeholder="Or type what the caller says" disabled />
+        <button class="rounded-xl bg-[#3f5c4c] px-4 py-2 text-white" disabled id="send-text">Send</button>
+      </form>
+      <p class="mt-3 text-xs text-[#8a6a52]">Sample lines: “I want a kitchen remodel.” Then give name, phone, address, timeline, and budget. For audio without a mic, use Send sample caller audio.</p>
+    </div>
+  </main>
+  <audio id="player" class="hidden"></audio>
+  <script src="/talk.js"></script>
+</body>
+</html>
