@@ -2,43 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Talk to Avery · Ridge & Pine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Talk to Avery · Ridge &amp; Pine</title>
+  <meta name="description" content="Call Ridge &amp; Pine Remodeling's receptionist. Avery answers, qualifies the job, and books a site visit." />
+  <meta name="theme-color" content="#0b0c10" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;450;560;650&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="min-h-screen">
-  <main class="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-4 py-6">
-    <header class="mb-4 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <p class="text-xs uppercase tracking-[0.18em] text-[#8a6a52]">Ridge & Pine Remodeling</p>
-        <h1 class="font-display text-4xl">Talk to the receptionist</h1>
-        <p class="mt-2 text-sm text-[#6d6256]">Avery answers, qualifies the job, and books a site visit. Use the mic, or type if you prefer.</p>
-      </div>
-      <a href="/" class="text-sm text-[#c45c26]">Owner dashboard</a>
+<body>
+  <div class="talk">
+    <header class="talk-top">
+      <div class="brand" style="padding:0"><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#14170d" stroke="rgba(200,245,96,.25)"/><rect class="b" x="10" y="11" width="3.4" height="12" rx="1.7"/><rect class="b" x="15.3" y="8" width="3.4" height="18" rx="1.7"/><rect class="b" x="20.6" y="12" width="3.4" height="10" rx="1.7"/></svg><div><p class="name">Ridge &amp; Pine Remodeling</p><p class="sub">Portland, OR · (503) 555-0148</p></div></div>
+      <a href="/" class="btn btn-quiet btn-sm">Owner dashboard<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a>
     </header>
-
-    <p id="status" class="mb-3 text-sm text-[#6d6256]">Start a call to reach Avery.</p>
-    <section id="thread" class="mb-4 flex-1 space-y-3 rounded-2xl border border-[#e4d8c6] bg-[#fffdf9] p-4"></section>
-
-    <div class="rounded-2xl border border-[#e4d8c6] bg-[#fffdf9] p-4">
-      <div class="flex flex-wrap gap-2">
-        <button id="start-call" class="rounded-xl bg-[#24382e] px-4 py-2 text-white">Start call</button>
-        <button id="mic" class="rounded-xl bg-[#c45c26] px-4 py-2 text-white" disabled>Hold to talk</button>
-        <button id="sample-audio" class="rounded-xl border border-[#e4d8c6] px-4 py-2" disabled>Send sample caller audio</button>
-        <button id="end-call" class="rounded-xl border border-[#e4d8c6] px-4 py-2" disabled>End call</button>
-      </div>
-      <form id="chat-form" class="mt-3 flex gap-2">
-        <input id="chat-input" class="min-w-0 flex-1 rounded-xl border border-[#e4d8c6] px-3 py-2" placeholder="Or type what the caller says" disabled />
-        <button class="rounded-xl bg-[#3f5c4c] px-4 py-2 text-white" disabled id="send-text">Send</button>
-      </form>
-      <p class="mt-3 text-xs text-[#8a6a52]">Sample lines: “I want a kitchen remodel.” Then give name, phone, address, timeline, and budget. For audio without a mic, use Send sample caller audio.</p>
-    </div>
-  </main>
+    <main class="talk-main">
+      <section class="card stage" id="stage" data-orb="idle" aria-label="Avery">
+        <div class="big-orb" aria-hidden="true">
+          <svg class="rays" id="rays" viewBox="0 0 300 300"></svg>
+          <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 9v6M12 6v12M16 9.5v5M4 11v2M20 11v2"/></svg></div>
+        </div>
+        <div>
+          <h1>Talk to Avery</h1>
+          <p class="lede" style="margin:12px auto 0">She answers, qualifies the job and books a site visit. Hold the mic to speak, or type if you prefer.</p>
+        </div>
+        <p class="talk-status" role="status" aria-live="polite"><span class="live" aria-hidden="true"></span><span id="status">Start a call to reach Avery.</span></p>
+      </section>
+      <section class="card console" aria-label="Call">
+        <div class="card-h"><h2>The call</h2><span class="pill outline" id="line-pill"><i></i>Line idle</span></div>
+        <div id="thread" class="thread" aria-live="polite">
+          <div class="quiet-line">
+            <svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 15h116" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/></svg>
+            <p>The line is quiet. Press Start call and Avery picks up.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="row">
+            <button id="start-call" class="btn btn-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4.5h2.6l1.4 3.8-1.9 1.3a9 9 0 0 0 5.1 5.1l1.3-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-2 1.8A14.5 14.5 0 0 1 5.4 6.5a1.8 1.8 0 0 1 1.8-2z"/></svg>Start call</button>
+            <button id="mic" class="btn mic-btn" disabled>Hold to talk</button>
+            <button id="sample-audio" class="btn" disabled>Sample caller audio</button>
+            <button id="end-call" class="btn btn-danger" disabled>End call</button>
+          </div>
+          <form id="chat-form" class="row" style="flex-wrap:nowrap">
+            <input id="chat-input" class="input" placeholder="Or type what the caller says" aria-label="Type what the caller says" disabled />
+            <button class="btn btn-lime" style="height:46px" disabled id="send-text">Send</button>
+          </form>
+          <p class="hint">Try: “I want a kitchen remodel.” Then give a name, phone, address, timeline and budget. No mic? Use Sample caller audio.</p>
+        </div>
+      </section>
+    </main>
+  </div>
   <audio id="player" class="hidden"></audio>
   <script src="/talk.js"></script>
 </body>

@@ -2,58 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ridge & Pine Reception</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ridge &amp; Pine Reception</title>
+  <meta name="description" content="Front desk for Ridge &amp; Pine Remodeling: every call answered by Avery, qualified, and booked." />
+  <meta name="theme-color" content="#0b0c10" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@380;450;560;650&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="min-h-screen overflow-x-hidden">
-  <div class="mx-auto flex min-h-screen w-full max-w-[1440px]">
-    <aside class="hidden w-64 shrink-0 border-r border-[#e4d8c6] bg-[#24382e] px-5 py-6 text-[#f6f1e8] md:flex md:flex-col">
-      <p class="text-xs uppercase tracking-[0.22em] text-[#e7c7b2]">NORTA demo</p>
-      <h1 class="font-display mt-2 text-3xl leading-none">Ridge & Pine</h1>
-      <p class="mt-3 text-sm text-[#d9cfc0]">Voice receptionist for a Portland remodeling crew.</p>
-      <nav class="mt-8 space-y-1 text-sm">
-        <button data-view="dashboard" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Dashboard</button>
-        <button data-view="calls" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Calls</button>
-        <button data-view="calendar" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Bookings</button>
-        <button data-view="callbacks" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Callback queue</button>
-        <button data-view="outbox" class="nav-btn w-full rounded-xl px-3 py-2 text-left">Owner outbox</button>
-        <a href="/talk.html" class="block w-full rounded-xl px-3 py-2 text-left">Talk to Avery</a>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="shell">
+    <aside class="rail" aria-label="Front desk">
+      <div class="brand"><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#14170d" stroke="rgba(200,245,96,.25)"/><rect class="b" x="10" y="11" width="3.4" height="12" rx="1.7"/><rect class="b" x="15.3" y="8" width="3.4" height="18" rx="1.7"/><rect class="b" x="20.6" y="12" width="3.4" height="10" rx="1.7"/></svg><div><p class="name">Ridge &amp; Pine</p><p class="sub">Reception · Portland</p></div></div>
+      <nav aria-label="Sections" style="display:grid;gap:4px">
+        <button data-view="dashboard" class="nav-btn"><span data-icon="wave"></span>Dashboard</button>
+        <button data-view="calls" class="nav-btn"><span data-icon="phone"></span>Calls</button>
+        <button data-view="calendar" class="nav-btn"><span data-icon="calendar"></span>Bookings</button>
+        <button data-view="callbacks" class="nav-btn"><span data-icon="callback"></span>Callback queue<span class="count" data-count="callbacks"></span></button>
+        <button data-view="outbox" class="nav-btn"><span data-icon="mail"></span>Owner outbox</button>
       </nav>
-      <div class="mt-auto space-y-2 pt-8 text-sm">
-        <a href="/talk.html" class="block w-full rounded-xl bg-[#c45c26] px-3 py-2 text-center text-white">Talk to the receptionist</a>
-        <button id="reset-demo" class="w-full rounded-xl border border-[#6d8578] px-3 py-2">Reset sample data</button>
+      <div class="rail-foot">
+        <div class="avery-card">
+          <span class="mini-orb"><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#14170d" stroke="rgba(200,245,96,.25)"/><rect class="b" x="10" y="11" width="3.4" height="12" rx="1.7"/><rect class="b" x="15.3" y="8" width="3.4" height="18" rx="1.7"/><rect class="b" x="20.6" y="12" width="3.4" height="10" rx="1.7"/></svg></span>
+          <div><b><span class="live" aria-hidden="true"></span>Avery is on the line</b><p>Answers, qualifies, books visits.</p></div>
+        </div>
+        <a href="/talk.html" class="btn btn-lime btn-block"><span data-icon="mic"></span>Talk to Avery</a>
+        <button id="reset-demo" class="btn btn-quiet btn-block btn-sm" type="button"><span data-icon="reset"></span>Reset sample data</button>
       </div>
     </aside>
-
-    <main class="min-w-0 flex-1 px-4 py-5 md:px-8">
-      <header class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="text-xs uppercase tracking-[0.18em] text-[#8a6a52]">Front desk</p>
-          <h2 id="view-title" class="font-display text-4xl">Dashboard</h2>
-        </div>
-        <p id="status" class="text-sm text-[#6d6256]">Loading sample calls…</p>
+    <div>
+      <header class="mobile-top">
+        <div class="brand" style="padding:0"><svg class="logo" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="0.5" y="0.5" width="33" height="33" rx="10" fill="#14170d" stroke="rgba(200,245,96,.25)"/><rect class="b" x="10" y="11" width="3.4" height="12" rx="1.7"/><rect class="b" x="15.3" y="8" width="3.4" height="18" rx="1.7"/><rect class="b" x="20.6" y="12" width="3.4" height="10" rx="1.7"/></svg><div><p class="name">Ridge &amp; Pine</p><p class="sub">Reception</p></div></div>
+        <a href="/talk.html" class="btn btn-lime btn-sm"><span data-icon="mic"></span>Talk to Avery</a>
       </header>
-
-      <div class="mb-4 flex flex-wrap gap-2 md:hidden">
-        <button data-view="dashboard" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Dashboard</button>
-        <button data-view="calls" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Calls</button>
-        <button data-view="calendar" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Bookings</button>
-        <button data-view="callbacks" class="nav-btn rounded-full border border-[#e4d8c6] px-3 py-1 text-sm">Callbacks</button>
-        <a href="/talk.html" class="rounded-full bg-[#c45c26] px-3 py-1 text-sm text-white">Talk</a>
-      </div>
-
-      <section id="metrics" class="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"></section>
-      <section id="view"></section>
-    </main>
+      <main class="main">
+        <div class="topline">
+          <p class="label">Front desk · <span id="view-title">Dashboard</span></p>
+          <p class="status" role="status" aria-live="polite"><span class="live" aria-hidden="true"></span><span id="status">Loading sample calls…</span></p>
+        </div>
+        <section id="metrics" hidden></section>
+        <section id="view" tabindex="-1">
+          <div class="sk" style="width:140px;height:14px"></div>
+          <div class="sk" style="width:min(420px,80%);height:46px;margin-top:12px"></div>
+          <div class="sk" style="width:100%;height:340px;margin-top:24px"></div>
+          <div class="sk" style="width:100%;height:180px;margin-top:16px"></div>
+        </section>
+      </main>
+    </div>
   </div>
-
-  <div id="drawer" class="fixed inset-y-0 right-0 z-20 hidden w-full max-w-xl overflow-y-auto border-l border-[#e4d8c6] bg-[#fffdf9] p-6 shadow-2xl"></div>
+  <nav class="tabbar" aria-label="Sections">
+    <button data-view="dashboard"><span data-icon="wave"></span>Home</button>
+    <button data-view="calls"><span data-icon="phone"></span>Calls</button>
+    <a href="/talk.html" class="talk-tab"><span data-icon="mic"></span>Talk</a>
+    <button data-view="calendar"><span data-icon="calendar"></span>Visits</button>
+    <button data-view="callbacks"><span data-icon="callback"></span>Callbacks</button>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"></aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
 </html>
