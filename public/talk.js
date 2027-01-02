@@ -11,7 +11,44 @@ function setStatus(text) {
   document.getElementById("status").textContent = text;
 }
 
+/* Presentation only: orb state + line pill. */
+function setOrb(mode) {
+  const stage = document.getElementById("stage");
+  if (stage) stage.dataset.orb = mode;
+  const pill = document.getElementById("line-pill");
+  if (!pill) return;
+  const map = {
+    idle: ["outline", "Line idle"],
+    live: ["lime pulse", "On the line"],
+    speaking: ["lime pulse", "Avery is speaking"],
+    listening: ["hot pulse", "Listening"],
+    closed: ["outline", "Call closed"],
+  };
+  const [tone, text] = map[mode] || map.idle;
+  pill.className = `pill ${tone}`;
+  pill.innerHTML = `<i></i>${text}`;
+}
+
+function drawRays() {
+  const svg = document.getElementById("rays");
+  if (!svg) return;
+  let out = "";
+  for (let i = 0; i < 72; i += 1) {
+    const a = (i / 72) * Math.PI * 2;
+    const x1 = 150 + Math.cos(a) * 104;
+    const y1 = 150 + Math.sin(a) * 104;
+    const x2 = 150 + Math.cos(a) * 146;
+    const y2 = 150 + Math.sin(a) * 146;
+    const lo = (0.25 + 0.35 * Math.abs(Math.sin(i * 1.7))).toFixed(2);
+    const d = ((i % 9) * 0.11 + (i % 4) * 0.06).toFixed(2);
+    out += `<line class="ray" x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" style="--d:-${d}s;--lo:${lo}"/>`;
+  }
+  svg.innerHTML = out;
+}
+drawRays();
+
 function setLive(live) {
+  setOrb(live ? "live" : "closed");
   document.getElementById("mic").disabled = !live;
   document.getElementById("sample-audio").disabled = !live;
   document.getElementById("end-call").disabled = !live;
@@ -33,11 +70,8 @@ function renderThread(detail) {
   const thread = document.getElementById("thread");
   const messages = detail?.messages || [];
   thread.innerHTML = messages.map((message) => `
-    <article class="rounded-xl ${message.role === "receptionist" ? "bg-[#e4efe8]" : "bg-[#f6f1e8]"} p-3">
-      <p class="text-xs uppercase tracking-[0.14em] text-[#8a6a52]">${message.role === "receptionist" ? "Avery" : "Caller"}</p>
-      <p class="mt-1">${escapeHtml(message.body)}</p>
-    </article>
-  `).join("") || `<p class="text-sm text-[#6d6256]">The line is quiet.</p>`;
+    <div class="bubble ${message.role === "receptionist" ? "avery" : "caller"}"><span class="who">${message.role === "receptionist" ? "Avery" : "Caller"}</span>${escapeHtml(message.body)}</div>
+  `).join("") || `<div class="quiet-line"><p>The line is quiet.</p></div>`;
   thread.scrollTop = thread.scrollHeight;
 }
 
@@ -52,6 +86,11 @@ function escapeHtml(value) {
 }
 
 async function speak(text) {
+  setOrb("speaking");
+  window.setTimeout(() => {
+    const stage = document.getElementById("stage");
+    if (stage && stage.dataset.orb === "speaking") setOrb(document.getElementById("end-call").disabled ? "closed" : "live");
+  }, Math.min(9000, 1200 + String(text || "").length * 55));
   try {
     const response = await fetch("/api/tts", {
       method: "POST",
@@ -147,6 +186,7 @@ async function startMic() {
   recorder.onstop = async () => {
     stream.getTracks().forEach((track) => track.stop());
     document.getElementById("mic").classList.remove("mic-live");
+    setOrb("live");
     const blob = new Blob(state.chunks, { type: recorder.mimeType || "audio/webm" });
     try {
       await sendAudio(await blobToBase64(blob));
@@ -158,6 +198,7 @@ async function startMic() {
   recorder.start();
   state.recording = true;
   document.getElementById("mic").classList.add("mic-live");
+  setOrb("listening");
   document.getElementById("mic").textContent = "Release to send";
   setStatus("Listening…");
 }
